@@ -1,3 +1,6 @@
+build:
+	docker build -t task-discord-bot .
+
 lint:
 	uv run ruff check .
 
