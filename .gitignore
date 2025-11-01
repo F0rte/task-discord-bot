@@ -1,0 +1,9 @@
+# Python
+.venv/
+
+# env
+.env*
+!.env.example
+
+# 開発用タスクメモ
+tasks.md

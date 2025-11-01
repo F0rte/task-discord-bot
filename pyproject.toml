@@ -1,0 +1,12 @@
+[project]
+name = "task-discord-bot"
+version = "0.1.0"
+description = "Discordのticket toolとタスク管理の組み合わせを目指すbot"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "discord-py>=2.6.4",
+    "python-dotenv>=1.2.1",
+    "ruff>=0.14.3",
+    "ty>=0.0.1a25",
+]

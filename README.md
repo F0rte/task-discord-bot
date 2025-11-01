@@ -55,7 +55,7 @@ Asanaのようなタスク管理の利便性と、Discord Ticket Toolの手軽�
   * **IaC:** Terraform
   * **パッケージ管理:** uv
   * **Linter & Formatter:** Ruff
-  * **型チェッカー:** mypy
+  * **型チェッカー:** ty
   * **CI/CD:** GitHub Actions
 
 ### 🏗️ 環境構築手順
@@ -110,11 +110,11 @@ Asanaのようなタスク管理の利便性と、Discord Ticket Toolの手軽�
 2.  ローカルでコードのチェックを実行します。
     ```bash
     # フォーマット
-    ruff format .
+    uv ruff format .
     # Lintチェック
-    ruff check .
+    uv ruff check .
     # 型チェック
-    mypy src/
+    uv ty check
     ```
 3.  ローカルでDockerイメージをビルドし、動作確認を行います。
     ```bash
@@ -136,7 +136,7 @@ Asanaのようなタスク管理の利便性と、Discord Ticket Toolの手軽�
 
 **CI (継続的インテグレーション):**
 1.  **Lint & Formatチェック:** `Ruff` を使用してコードスタイルをチェックします。
-2.  **型チェック:** `mypy` を使用して静的な型チェックを実行します。
+2.  **型チェック:** `ty` を使用して静的な型チェックを実行します。
 3.  **(オプション) テスト:** `pytest` などでユニットテストを実行します。
 4.  **インフラ差分チェック:** プルリクエスト作成時に `terraform plan` を実行し、インフラの変更差分をPRコメントに自動で表示します。
 
@@ -198,6 +198,6 @@ Terraform will perform the following actions:
 │   └── ...
 ├── .gitignore
 ├── Dockerfile                  # コンテナイメージをビルドするための定義
-├── pyproject.toml              # Ruff, mypy, uv の設定ファイル
+├── pyproject.toml              # Ruff, ty, uv の設定ファイル
 ├── requirements.txt            # Pythonの依存パッケージリスト
 └── ...
